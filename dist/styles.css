@@ -99,3 +99,11 @@ footer{color:#737373}
   .case-foot{justify-content:flex-start}
   .scatter [data-open="mobile-content"]{left:auto!important;right:0}
 }
+
+.photoday{aspect-ratio:4/3;background:white}
+.photoday video{object-fit:contain;cursor:pointer}
+@media(min-width:701px){.hero{min-height:min(100vh,60vw)}}
+@media(max-width:700px){
+  .scatter [data-open="mobile-content"],.scatter [data-open="photo-days"]{left:auto!important;right:0;width:6.5em;text-align:left}
+  .scatter [data-open="photo-days"]{top:79%}
+}
