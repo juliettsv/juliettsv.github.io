@@ -107,10 +107,7 @@ footer{color:#737373}
   .case .portrait-carousel{aspect-ratio:auto}
   .case .portrait-carousel img{width:min(100%,42vw);height:auto;aspect-ratio:3/4;margin-inline:auto}
 }
-@media(min-width:701px){.hero{min-height:min(100vh,60vw)}}
-@media(min-width:701px) and (max-width:1100px) and (max-aspect-ratio:5/3){
-  .hero{min-height:50vw}
-}
+@media(min-width:701px){.hero{min-height:min(100vh,50vw)}}
 @media(max-width:700px){
   .scatter [data-open="mobile-content"],.scatter [data-open="photo-days"]{left:auto!important;right:0;width:6.5em;text-align:left}
   .scatter [data-open="photo-days"]{top:79%}
