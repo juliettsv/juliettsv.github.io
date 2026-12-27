@@ -102,8 +102,7 @@ footer{color:#737373}
 
 .photoday{aspect-ratio:4/3;background:white}
 .photoday video{object-fit:contain;cursor:pointer}
-/* The five 960px videos include a 42px white margin on the right. */
-.photoday .next{margin-right:4.375%}
+#mobile-content .carousel, #photo-days .carousel{width:100%;min-width:0}
 @media(min-width:701px){.hero{min-height:min(100vh,60vw)}}
 @media(max-width:700px){
   .scatter [data-open="mobile-content"],.scatter [data-open="photo-days"]{left:auto!important;right:0;width:6.5em;text-align:left}
