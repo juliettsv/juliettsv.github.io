@@ -19,7 +19,6 @@
           <button style="--x:68%;--y:2%" data-open="mobile-content">mobile content</button>
           <button style="--x:47%;--y:27%" data-open="ai">ai</button>
           <button style="--x:12%;--y:50%" data-open="graphic-design">graphic design</button>
-          <span style="--x:55%;--y:73%">editing</span>
           <button style="--x:0%;--y:89%" data-open="photography">photography</button>
           <button style="--x:68%;--y:89%" data-open="photo-days">photo days</button>
         </nav>
@@ -56,7 +55,7 @@
           </div>
           <div class="case">
             <div class="carousel photoday">
-              <video muted playsinline loop preload="none" tabindex="0" role="button" aria-label="Play or pause photoday video"></video>
+              <video muted playsinline loop preload="auto" poster="assets/photoday-0349.jpg" tabindex="0" role="button" aria-label="Play or pause photoday video"></video>
               <button class="prev" aria-label="Previous video">&lt;</button>
               <button class="next" aria-label="Next video">&gt;</button>
             </div>
@@ -89,7 +88,7 @@
         <div class="panel-content">
           <div class="case">
             <div class="carousel photoday">
-              <video muted playsinline loop preload="none" tabindex="0" role="button" aria-label="Play or pause photoday video"></video>
+              <video muted playsinline loop preload="auto" poster="assets/photoday-0349.jpg" tabindex="0" role="button" aria-label="Play or pause photoday video"></video>
               <button class="prev" aria-label="Previous video">&lt;</button>
               <button class="next" aria-label="Next video">&gt;</button>
             </div>
@@ -278,17 +277,37 @@
       });
 
       const clips = ['0349', '0348', '0351', '0352', '0350'];
+      const warmed = new Map();
+      const warmClip = id => {
+        if (warmed.has(id)) return;
+        const preview = document.createElement('video');
+        preview.preload = 'auto';
+        preview.src = 'assets/photoday-' + id + '.mp4';
+        warmed.set(id, preview);
+      };
       document.querySelectorAll('.photoday').forEach(box => {
         const video = box.querySelector('video');
         let index = 0;
+        video.addEventListener('playing', () => {
+          warmClip(clips[(index + 1) % clips.length]);
+          warmClip(clips[(index + clips.length - 1) % clips.length]);
+        });
+        video.onerror = () => {
+          if (video.dataset.retried) return;
+          video.dataset.retried = '1';
+          const base = location.pathname.startsWith('/dist/') ? '/' : '/dist/';
+          video.poster = base + 'assets/photoday-' + clips[index] + '.jpg';
+          video.src = base + video.dataset.src;
+          if (box.closest('.panel').classList.contains('open')) video.play().catch(() => {});
+        };
         const select = step => {
           index = (index + step + clips.length) % clips.length;
           video.dataset.src = 'assets/photoday-' + clips[index] + '.mp4';
           video.setAttribute('aria-label', 'Play or pause photoday video ' + (index + 1) + ' of ' + clips.length);
-          if (step) {
-            video.src = video.dataset.src;
-            video.play().catch(() => {});
-          }
+          delete video.dataset.retried;
+          video.poster = 'assets/photoday-' + clips[index] + '.jpg';
+          video.src = video.dataset.src;
+          if (step) video.play().catch(() => {});
         };
         select(0);
         box.querySelector('.prev').onclick = () => select(-1);
