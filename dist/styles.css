@@ -102,7 +102,11 @@ footer{color:#737373}
 
 .photoday{aspect-ratio:4/3;background:white}
 .photoday video{object-fit:contain;cursor:pointer}
-#mobile-content .carousel, #photo-days .carousel{width:100%;min-width:0}
+.case .carousel:has(.prev){width:100%;min-width:0;justify-self:stretch}
+@media(min-width:701px){
+  .case .portrait-carousel{aspect-ratio:auto}
+  .case .portrait-carousel img{width:min(100%,42vw);height:auto;aspect-ratio:3/4;margin-inline:auto}
+}
 @media(min-width:701px){.hero{min-height:min(100vh,60vw)}}
 @media(max-width:700px){
   .scatter [data-open="mobile-content"],.scatter [data-open="photo-days"]{left:auto!important;right:0;width:6.5em;text-align:left}
